@@ -48,7 +48,7 @@ Roles and responsibilities:
 No installation, build step, or backend is required. Open `index.html` directly in a modern browser (double-click it), or serve the project folder with any static file server, for example:
 
 ```bash
-python -m http.server 8000
+npx serve -p 8000
 ```
 
 Then visit `http://localhost:8000`. React, ReactDOM, Babel Standalone, and Tailwind CSS are loaded from CDNs, so an internet connection is needed when opening the dashboard.
