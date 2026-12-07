@@ -123,36 +123,204 @@
         animation: livePulse 1.8s ease-in-out infinite;
       }
 
-      .glass-panel {
-        border: 1px solid rgba(255, 255, 255, .8);
-        background: rgba(255, 255, 255, .6);
-        box-shadow: 0 8px 32px rgba(15, 23, 42, .08);
-        -webkit-backdrop-filter: blur(20px) saturate(180%);
-        backdrop-filter: blur(20px) saturate(180%);
-        transition: background-color .3s ease, border-color .3s ease, box-shadow .3s ease, color .3s ease;
+      .liquid-glass {
+        position: relative;
+        isolation: isolate;
+        border: 1px solid rgba(255, 255, 255, .75);
+        background: rgba(255, 255, 255, .28);
+        box-shadow:
+          inset 0 1.5px 1px rgba(255, 255, 255, .95),
+          inset 0 -1.5px 2px rgba(255, 255, 255, .35),
+          inset 1px 0 1px rgba(255, 255, 255, .6),
+          0 12px 32px -4px rgba(15, 23, 42, .12);
+        -webkit-backdrop-filter: blur(28px) saturate(210%) brightness(1.08);
+        backdrop-filter: blur(28px) saturate(210%) brightness(1.08);
+        transition:
+          transform .35s cubic-bezier(.22, 1, .36, 1),
+          box-shadow .35s ease,
+          background-color .35s ease,
+          border-color .35s ease;
       }
 
-      .dark .glass-panel {
-        border-color: rgba(255, 255, 255, .15);
-        box-shadow: inset 0 1px 0 0 rgba(255, 255, 255, .12), 0 12px 36px rgba(0, 0, 0, .45);
-        -webkit-backdrop-filter: blur(20px) saturate(180%);
-        backdrop-filter: blur(20px) saturate(180%);
+      .liquid-glass::after {
+        position: absolute;
+        z-index: -1;
+        inset: 0;
+        border-radius: inherit;
+        background: linear-gradient(135deg, rgba(255, 255, 255, .26) 0%, rgba(255, 255, 255, .05) 38%, transparent 60%);
+        content: "";
+        opacity: .8;
+        pointer-events: none;
+        transform: translateX(-2%);
+        transition: opacity .35s ease, transform .35s cubic-bezier(.22, 1, .36, 1);
       }
 
-      .summary-card {
-        border: 1px solid rgba(255, 255, 255, .85);
-        background: rgba(255, 255, 255, .72);
-        box-shadow: 0 10px 28px rgba(15, 23, 42, .08), inset 0 1px 0 rgba(255, 255, 255, .9);
-        -webkit-backdrop-filter: blur(24px) saturate(180%);
-        backdrop-filter: blur(24px) saturate(180%);
+      .liquid-glass:hover::after {
+        opacity: 1;
+        transform: translateX(0);
       }
 
-      .dark .summary-card {
+      .liquid-glass-pill {
+        border-radius: 9999px;
+      }
+
+      .liquid-glass-subtle {
+        border-color: rgba(255, 255, 255, .55);
+        background: rgba(255, 255, 255, .18);
+        box-shadow:
+          inset 0 1px 1px rgba(255, 255, 255, .72),
+          inset 0 -1px 1px rgba(255, 255, 255, .24),
+          0 6px 18px rgba(15, 23, 42, .08);
+      }
+
+      .dark .liquid-glass {
+        border-color: rgba(255, 255, 255, .22);
+        background: rgba(18, 25, 42, .26);
+        box-shadow:
+          inset 0 1.5px 1px rgba(255, 255, 255, .42),
+          inset 0 -1.5px 2px rgba(255, 255, 255, .08),
+          inset 1px 0 1px rgba(255, 255, 255, .18),
+          0 16px 40px -4px rgba(0, 0, 0, .55);
+        -webkit-backdrop-filter: blur(28px) saturate(210%) brightness(.95);
+        backdrop-filter: blur(28px) saturate(210%) brightness(.95);
+      }
+
+      .dark .liquid-glass-subtle {
         border-color: rgba(255, 255, 255, .16);
-        background: rgba(15, 23, 42, .55);
-        box-shadow: 0 10px 30px rgba(0, 0, 0, .45), inset 0 1px 0 rgba(255, 255, 255, .18);
-        -webkit-backdrop-filter: blur(24px) saturate(180%);
-        backdrop-filter: blur(24px) saturate(180%);
+        background: rgba(18, 25, 42, .2);
+        box-shadow:
+          inset 0 1px 1px rgba(255, 255, 255, .2),
+          inset 0 -1px 1px rgba(255, 255, 255, .05),
+          0 8px 22px rgba(0, 0, 0, .25);
+      }
+
+      .liquid-header {
+        border-left: 0;
+        border-right: 0;
+        border-top: 0;
+      }
+
+      .liquid-table-head,
+      .liquid-table-footer {
+        border-left: 0;
+        border-right: 0;
+        border-radius: 0;
+      }
+
+      .liquid-table-footer {
+        border-bottom: 0;
+      }
+
+      .liquid-filter-active {
+        border-color: rgba(255, 255, 255, .9);
+        background: rgba(249, 115, 22, .45);
+        box-shadow:
+          inset 0 1px 1.5px rgba(255, 255, 255, .85),
+          inset 0 -1px 2px rgba(255, 255, 255, .22),
+          0 6px 18px rgba(249, 115, 22, .2);
+      }
+
+      .dark .liquid-filter-active {
+        border-color: rgba(255, 255, 255, .28);
+        background: rgba(249, 115, 22, .3);
+        box-shadow:
+          inset 0 1px 1.5px rgba(255, 255, 255, .3),
+          inset 0 -1px 2px rgba(255, 255, 255, .06),
+          0 8px 20px rgba(249, 115, 22, .2);
+      }
+
+      .liquid-action {
+        border-color: rgba(255, 255, 255, .58);
+        color: #fff;
+        font-weight: 700;
+      }
+
+      .liquid-action-move {
+        background: linear-gradient(135deg, rgba(194, 65, 12, .98), rgba(180, 83, 9, .96));
+      }
+
+      .liquid-action-approve {
+        background: linear-gradient(135deg, rgba(4, 120, 87, .98), rgba(15, 118, 110, .96));
+      }
+
+      .liquid-action-reject {
+        background: linear-gradient(135deg, rgba(159, 18, 57, .98), rgba(190, 18, 60, .96));
+        color: #fff;
+      }
+
+      .dark .liquid-action-move {
+        background: linear-gradient(135deg, rgba(194, 65, 12, .98), rgba(180, 83, 9, .96));
+      }
+
+      .dark .liquid-action-approve {
+        background: linear-gradient(135deg, rgba(4, 120, 87, .98), rgba(15, 118, 110, .96));
+      }
+
+      .dark .liquid-action-reject {
+        background: linear-gradient(135deg, rgba(159, 18, 57, .98), rgba(190, 18, 60, .96));
+      }
+
+      .liquid-table-row {
+        transition: background-color .25s ease, color .25s ease;
+      }
+
+      .liquid-table-row:hover {
+        background-color: rgba(255, 255, 255, .35);
+      }
+
+      .dark .liquid-table-row:hover {
+        background-color: rgba(255, 255, 255, .08);
+      }
+
+      .liquid-status-new {
+        background-color: rgba(14, 165, 233, .16);
+      }
+
+      .liquid-status-inspection {
+        background-color: rgba(245, 158, 11, .18);
+      }
+
+      .liquid-status-approved {
+        background-color: rgba(16, 185, 129, .16);
+      }
+
+      .liquid-status-rejected {
+        background-color: rgba(244, 63, 94, .16);
+      }
+
+      .dark .liquid-status-new {
+        background-color: rgba(14, 165, 233, .22);
+      }
+
+      .dark .liquid-status-inspection {
+        background-color: rgba(245, 158, 11, .22);
+      }
+
+      .dark .liquid-status-approved {
+        background-color: rgba(16, 185, 129, .22);
+      }
+
+      .dark .liquid-status-rejected {
+        background-color: rgba(244, 63, 94, .22);
+      }
+
+      @media (max-width: 360px) {
+        .liquid-header-inner {
+          gap: 4px;
+        }
+
+        .liquid-header-nav {
+          gap: 2px;
+        }
+
+        .liquid-header-link {
+          padding-left: 4px;
+          padding-right: 4px;
+        }
+
+        .liquid-theme-toggle {
+          width: 64px;
+        }
       }
 
       .summary-card[aria-pressed="true"] {
@@ -242,16 +410,16 @@
       ];
 
       const STATUS_STYLES = {
-        New: "bg-sky-100 text-sky-800 ring-sky-600/25 dark:bg-sky-500/15 dark:text-sky-300 dark:ring-sky-400/30",
-        Inspection: "bg-amber-100 text-amber-900 ring-amber-600/25 dark:bg-amber-500/15 dark:text-amber-300 dark:ring-amber-400/30",
-        Approved: "bg-emerald-100 text-emerald-800 ring-emerald-600/25 dark:bg-emerald-500/15 dark:text-emerald-300 dark:ring-emerald-400/30",
-        Rejected: "bg-rose-100 text-rose-800 ring-rose-600/25 dark:bg-rose-500/15 dark:text-rose-300 dark:ring-rose-400/30",
+        New: "liquid-status-new text-sky-800 dark:text-sky-300",
+        Inspection: "liquid-status-inspection text-amber-900 dark:text-amber-300",
+        Approved: "liquid-status-approved text-emerald-800 dark:text-emerald-300",
+        Rejected: "liquid-status-rejected text-rose-800 dark:text-rose-300",
       };
 
       function Header({ onReset, theme, onToggleTheme }) {
         return (
-          <header className="glass-panel sticky top-0 z-30 border-x-0 border-t-0 bg-white/70 dark:bg-slate-950/60">
-            <div className="mx-auto flex max-w-7xl items-center justify-between gap-2 px-3 py-3 sm:gap-4 sm:px-6 sm:py-4 lg:px-8">
+          <header className="liquid-glass liquid-header sticky top-0 z-30">
+            <div className="liquid-header-inner mx-auto flex max-w-7xl items-center justify-between gap-2 px-3 py-3 sm:gap-4 sm:px-6 sm:py-4 lg:px-8">
               <div className="flex items-center gap-3">
                 <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-gradient-to-br from-orange-400 to-orange-600 text-sm font-black tracking-tight text-white shadow-lg shadow-orange-500/20">
                   M
@@ -261,12 +429,12 @@
                   <p className="hidden text-xs text-slate-500 dark:text-slate-400 sm:block">Warranty operations</p>
                 </div>
               </div>
-              <nav aria-label="Quick links" className="flex items-center gap-1 sm:gap-2">
-                <a href="./proposal.pdf" aria-label="Backend Proposal" title="Backend Proposal" className="inline-flex h-9 items-center gap-2 rounded-lg px-2 text-xs font-semibold text-slate-600 transition hover:bg-white/70 hover:text-orange-700 dark:text-slate-300 dark:hover:bg-white/10 dark:hover:text-orange-300 sm:px-2.5 sm:text-sm">
+              <nav aria-label="Quick links" className="liquid-header-nav flex items-center gap-1 sm:gap-2">
+                <a href="./proposal.pdf" aria-label="Backend Proposal" title="Backend Proposal" className="liquid-header-link liquid-glass liquid-glass-pill liquid-glass-subtle inline-flex h-9 items-center gap-2 px-2 text-xs font-semibold text-slate-700 transition hover:text-orange-700 dark:text-slate-200 dark:hover:text-orange-300 sm:px-2.5 sm:text-sm">
                   <svg aria-hidden="true" viewBox="0 0 20 20" fill="none" className="h-4 w-4"><path d="M5 2.75h6l4 4v10.5H5V2.75Z" stroke="currentColor" strokeWidth="1.4" strokeLinejoin="round" /><path d="M11 2.75v4h4m-7 4h4m-4 3h4" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round" /></svg>
                   <span className="hidden md:inline">Backend Proposal</span>
                 </a>
-                <a href="./notes.txt" aria-label="Notes" title="Notes" className="inline-flex h-9 items-center gap-2 rounded-lg px-2 text-xs font-semibold text-slate-600 transition hover:bg-white/70 hover:text-orange-700 dark:text-slate-300 dark:hover:bg-white/10 dark:hover:text-orange-300 sm:px-2.5 sm:text-sm">
+                <a href="./notes.txt" aria-label="Notes" title="Notes" className="liquid-header-link liquid-glass liquid-glass-pill liquid-glass-subtle inline-flex h-9 items-center gap-2 px-2 text-xs font-semibold text-slate-700 transition hover:text-orange-700 dark:text-slate-200 dark:hover:text-orange-300 sm:px-2.5 sm:text-sm">
                   <svg aria-hidden="true" viewBox="0 0 20 20" fill="none" className="h-4 w-4"><path d="M4.5 3.25h11v13.5h-11V3.25Z" stroke="currentColor" strokeWidth="1.4" strokeLinejoin="round" /><path d="M7.5 7h5m-5 3h5m-5 3h3" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round" /></svg>
                   <span className="hidden md:inline">Notes</span>
                 </a>
@@ -275,7 +443,7 @@
                   aria-label="Toggle dark mode"
                   aria-pressed={theme === "dark"}
                   onClick={onToggleTheme}
-                  className="inline-flex h-9 w-[4.25rem] items-center rounded-full border border-slate-300/70 bg-white/55 p-1 text-slate-700 shadow-sm transition hover:bg-white/85 active:scale-95 dark:border-white/15 dark:bg-slate-950/50 dark:text-amber-200 dark:hover:bg-white/10"
+                  className="liquid-theme-toggle liquid-glass liquid-glass-pill inline-flex h-9 w-[4.25rem] items-center p-1 text-slate-700 transition hover:text-orange-700 active:scale-95 dark:text-amber-200 dark:hover:text-orange-200"
                 >
                   <span className="relative flex h-7 w-full items-center" aria-hidden="true">
                     <svg viewBox="0 0 24 24" fill="none" className="absolute left-0.5 h-4 w-4 text-orange-500">
@@ -285,7 +453,7 @@
                     <svg viewBox="0 0 24 24" fill="none" className="absolute right-0.5 h-4 w-4 text-sky-700 dark:text-sky-300">
                       <path d="M20.2 15.4A8.5 8.5 0 0 1 8.6 3.8 8.5 8.5 0 1 0 20.2 15.4Z" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
                     </svg>
-                    <span className={`relative z-10 flex h-7 w-7 items-center justify-center rounded-full bg-white text-orange-500 shadow transition-transform duration-300 dark:bg-slate-700 dark:text-amber-200 ${theme === "dark" ? "translate-x-7 rotate-180" : "translate-x-0 rotate-0"}`}>
+                    <span className={`liquid-glass liquid-glass-pill liquid-glass-subtle relative z-10 flex h-7 w-7 items-center justify-center text-orange-500 transition-transform duration-300 dark:text-amber-200 ${theme === "dark" ? "translate-x-7 rotate-180" : "translate-x-0 rotate-0"}`}>
                       {theme === "light" ? (
                         <svg viewBox="0 0 24 24" fill="none" className="h-4 w-4"><circle cx="12" cy="12" r="4" stroke="currentColor" strokeWidth="1.8" /><path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" /></svg>
                       ) : (
@@ -297,7 +465,7 @@
                 <button
                   type="button"
                   onClick={onReset}
-                  className="rounded-lg border border-white/80 bg-white/70 px-2.5 py-2 text-xs font-semibold text-slate-700 shadow-sm transition hover:border-orange-200 hover:bg-white hover:text-orange-700 active:scale-95 dark:border-white/15 dark:bg-white/[.08] dark:text-slate-100 dark:hover:bg-white/[.14] sm:px-3 sm:text-sm"
+                  className="liquid-glass liquid-glass-pill liquid-glass-subtle px-2.5 py-2 text-xs font-semibold text-slate-800 transition hover:text-orange-700 active:scale-95 dark:text-slate-100 dark:hover:text-orange-200 sm:px-3 sm:text-sm"
                 >
                   <span className="sm:hidden">Reset</span>
                   <span className="hidden sm:inline">Reset Demo Data</span>
@@ -341,14 +509,14 @@
                   aria-pressed={active}
                   onClick={() => onSelectStatus(card.status)}
                   style={{ animationDelay: `${index * 75}ms` }}
-                  className={`glass-panel summary-card group relative isolate min-w-[8.5rem] snap-start overflow-hidden rounded-2xl text-left transition-all duration-300 ease-out hover:-translate-y-1 sm:min-w-0 ${
+                  className={`liquid-glass summary-card group relative isolate min-w-[8.5rem] snap-start overflow-hidden rounded-[24px] text-left transition-all duration-300 ease-out hover:-translate-y-1 sm:min-w-0 ${
                     isScrolled ? "px-3 py-2.5 sm:px-4" : "p-4"
                   } animate-fade-slide-up`}
                 >
-                  <span className={`absolute inset-x-0 top-0 h-1 bg-gradient-to-r ${card.bar}`} />
+                  <span className={`absolute inset-x-4 -top-1 h-3 rounded-full bg-gradient-to-r ${card.bar} opacity-80 blur-[5px]`} />
                   <span className="flex items-start justify-between gap-2">
                     <span className="pt-1 text-[11px] font-bold uppercase tracking-[.13em] text-slate-600 dark:text-slate-300">{card.label}</span>
-                    <span className={`flex h-9 w-9 items-center justify-center rounded-xl ${card.iconStyle} transition-transform duration-300 group-hover:scale-105`}>
+                    <span className={`liquid-glass liquid-glass-subtle flex h-9 w-9 items-center justify-center rounded-xl ${card.iconStyle} transition-transform duration-300 group-hover:scale-105`}>
                       <CardIcon type={card.icon} />
                     </span>
                   </span>
@@ -383,14 +551,14 @@
                   value={query}
                   onChange={(event) => onQueryChange(event.target.value)}
                   placeholder="Search claim or serial number"
-                  className="w-full rounded-xl border border-slate-300/70 bg-white/55 py-2.5 pl-9 pr-10 text-sm text-slate-800 shadow-inner shadow-slate-900/[.02] backdrop-blur-md placeholder:text-slate-500 transition focus:border-orange-400 dark:border-white/15 dark:bg-slate-950/60 dark:text-slate-100 dark:placeholder:text-slate-400"
+                  className="liquid-glass liquid-glass-pill w-full py-2.5 pl-9 pr-10 text-sm text-slate-800 placeholder:text-slate-600 focus:border-orange-400 dark:text-slate-100 dark:placeholder:text-slate-400"
                 />
                 {query && (
                   <button
                     type="button"
                     aria-label="Clear search"
                     onClick={() => onQueryChange("")}
-                    className="absolute right-2 top-1/2 flex h-7 w-7 -translate-y-1/2 items-center justify-center rounded-full text-lg leading-none text-slate-500 transition hover:bg-slate-100 hover:text-slate-800 dark:text-slate-300 dark:hover:bg-white/10 dark:hover:text-white"
+                    className="liquid-glass liquid-glass-pill liquid-glass-subtle absolute right-2 top-1/2 flex h-7 w-7 -translate-y-1/2 items-center justify-center text-lg leading-none text-slate-600 transition hover:text-slate-900 dark:text-slate-300 dark:hover:text-white"
                   >
                     ×
                   </button>
@@ -415,8 +583,8 @@
                   onClick={() => onStatusChange(status)}
                   className={`inline-flex items-center gap-2 whitespace-nowrap rounded-full px-3 py-1.5 text-xs font-semibold transition-all duration-200 ${
                     activeStatus === status
-                      ? "glass-panel border-orange-300/70 bg-slate-900 text-white shadow-md shadow-slate-900/15 dark:border-orange-400/40 dark:bg-orange-500/25 dark:text-orange-100"
-                      : "border border-slate-300/60 bg-white/45 text-slate-700 backdrop-blur-md hover:border-slate-400/70 hover:bg-white/75 dark:border-white/10 dark:bg-white/[.06] dark:text-slate-300 dark:hover:bg-white/[.12]"
+                      ? "liquid-glass liquid-glass-pill liquid-filter-active text-orange-950 dark:text-orange-50"
+                      : "liquid-glass liquid-glass-pill liquid-glass-subtle text-slate-700 dark:text-slate-200"
                   }`}
                 >
                   {status}
@@ -434,7 +602,7 @@
 
       function StatusBadge({ status }) {
         return (
-          <span className={`inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 text-xs font-semibold ring-1 ring-inset ${STATUS_STYLES[status]}`}>
+          <span className={`liquid-glass liquid-glass-pill inline-flex items-center gap-1.5 px-2.5 py-1 text-xs font-semibold ${STATUS_STYLES[status]}`}>
             <span
               aria-hidden="true"
               className={`h-1.5 w-1.5 rounded-full bg-current ${status === "Inspection" ? "animate-live-pulse" : ""}`}
@@ -450,7 +618,7 @@
             <button
               type="button"
               onClick={() => onTransition(claim, "Inspection")}
-              className="inline-flex items-center gap-1.5 whitespace-nowrap rounded-lg bg-gradient-to-r from-orange-500 to-amber-500 px-2.5 py-1.5 text-xs font-semibold text-white shadow-sm shadow-orange-500/20 transition-all duration-200 hover:-translate-y-0.5 hover:shadow-md hover:shadow-orange-500/25 active:scale-95"
+              className="liquid-glass liquid-glass-pill liquid-action liquid-action-move inline-flex items-center gap-1.5 whitespace-nowrap px-3 py-1.5 text-xs transition-all duration-200 hover:-translate-y-0.5 hover:shadow-md active:scale-95"
             >
               <svg aria-hidden="true" viewBox="0 0 16 16" fill="none" className="h-3.5 w-3.5"><path d="M3 8h9m-3.5-3.5L12 8l-3.5 3.5" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" /></svg>
               Move to Inspection
@@ -464,7 +632,7 @@
               <button
                 type="button"
                 onClick={() => onTransition(claim, "Approved")}
-                className="inline-flex items-center gap-1 rounded-lg bg-gradient-to-r from-emerald-600 to-teal-500 px-2.5 py-1.5 text-xs font-semibold text-white shadow-sm shadow-emerald-500/20 transition-all duration-200 hover:-translate-y-0.5 hover:shadow-md active:scale-95"
+                className="liquid-glass liquid-glass-pill liquid-action liquid-action-approve inline-flex items-center gap-1 px-3 py-1.5 text-xs transition-all duration-200 hover:-translate-y-0.5 hover:shadow-md active:scale-95"
               >
                 <svg aria-hidden="true" viewBox="0 0 16 16" fill="none" className="h-3.5 w-3.5"><path d="m3.5 8 3 3 6-6" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" /></svg>
                 Approve
@@ -472,7 +640,7 @@
               <button
                 type="button"
                 onClick={() => onTransition(claim, "Rejected")}
-                className="inline-flex items-center gap-1 rounded-lg border border-rose-200/90 bg-white/80 px-2.5 py-1.5 text-xs font-semibold text-rose-700 transition-all duration-200 hover:-translate-y-0.5 hover:border-rose-300 hover:bg-rose-50 hover:shadow-sm active:scale-95 dark:border-rose-400/25 dark:bg-rose-500/10 dark:text-rose-300 dark:hover:bg-rose-500/20"
+                className="liquid-glass liquid-glass-pill liquid-action liquid-action-reject inline-flex items-center gap-1 px-3 py-1.5 text-xs transition-all duration-200 hover:-translate-y-0.5 hover:shadow-md active:scale-95"
               >
                 <svg aria-hidden="true" viewBox="0 0 16 16" fill="none" className="h-3.5 w-3.5"><path d="m5 5 6 6m0-6-6 6" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" /></svg>
                 Reject
@@ -501,7 +669,7 @@
         return (
           <div className="scrollbar-thin overflow-x-auto">
             <table className="w-full min-w-[920px] border-collapse text-left">
-              <thead className="border-y border-slate-200/60 bg-slate-900/[.04] text-[11px] uppercase tracking-wider text-slate-600 dark:border-white/10 dark:bg-white/[.04] dark:text-slate-300">
+              <thead className="liquid-glass liquid-glass-subtle liquid-table-head border-y border-slate-200/60 text-[11px] uppercase tracking-wider text-slate-600 dark:border-white/10 dark:text-slate-300">
                 <tr>
                   <th scope="col" className="px-5 py-3 font-semibold">Claim No</th>
                   <th scope="col" className="px-5 py-3 font-semibold">Serial Number</th>
@@ -523,7 +691,7 @@
                           ? "rgba(244, 63, 94, .12)"
                           : "rgba(245, 158, 11, .13)",
                     }}
-                    className={`bg-white/30 transition-colors hover:bg-white/65 dark:bg-slate-900/30 dark:hover:bg-slate-800/60 ${lastUpdatedClaimNo === claim.claimNo ? "animate-row-flash" : ""}`}
+                    className={`liquid-table-row bg-white/20 transition-colors dark:bg-slate-900/15 ${lastUpdatedClaimNo === claim.claimNo ? "animate-row-flash" : ""}`}
                   >
                     <td className="whitespace-nowrap px-5 py-4 font-mono text-sm font-bold text-slate-900 dark:text-white">{claim.claimNo}</td>
                     <td className="whitespace-nowrap px-5 py-4 font-mono text-xs text-slate-700 dark:text-slate-300">{claim.serial}</td>
@@ -547,7 +715,7 @@
           <div
             role="status"
             aria-live="polite"
-            className={`glass-panel fixed bottom-5 right-5 z-50 flex max-w-sm items-center gap-3 rounded-2xl bg-white/75 px-4 py-3 text-sm font-semibold text-slate-800 dark:bg-slate-900/75 dark:text-slate-100 ${exiting ? "animate-toast-out" : "animate-toast-in"}`}
+            className={`liquid-glass liquid-glass-pill fixed bottom-5 right-5 z-50 flex max-w-sm items-center gap-3 px-5 py-3 text-sm font-semibold text-slate-800 dark:text-slate-100 ${exiting ? "animate-toast-out" : "animate-toast-in"}`}
           >
             <span aria-hidden="true" className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-emerald-100 text-sm text-emerald-700 ring-1 ring-emerald-200/70">✓</span>
             {message}
@@ -699,7 +867,7 @@
               </div>
               <section
                 style={{ animationDelay: "430ms" }}
-                className="glass-panel mt-6 animate-fade-slide-up overflow-hidden rounded-2xl bg-white/60 dark:bg-slate-900/55"
+                className="liquid-glass mt-6 animate-fade-slide-up overflow-hidden rounded-[26px]"
                 aria-label="Warranty claims"
               >
                 <div className="flex items-center justify-between gap-4 px-4 pt-5 sm:px-5">
@@ -725,7 +893,7 @@
                   lastUpdatedClaimNo={lastUpdatedClaimNo}
                   rowFlashSequence={rowFlashSequence}
                 />
-                <div className="border-t border-slate-200/60 bg-slate-900/[.02] px-5 py-3 text-xs text-slate-600 dark:border-white/10 dark:bg-white/[.02] dark:text-slate-400">
+                <div className="liquid-glass liquid-glass-subtle liquid-table-footer border-t border-slate-200/60 px-5 py-3 text-xs text-slate-700 dark:border-white/10 dark:text-slate-300">
                   Showing {visibleClaims.length} of {claims.length} claims
                 </div>
               </section>
