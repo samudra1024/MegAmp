@@ -21,13 +21,13 @@
       :root {
         color-scheme: light;
         font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-        background: #f4f6f8;
+        background: #f6f7fa;
       }
 
       body {
         min-width: 320px;
         margin: 0;
-        background: #f4f6f8;
+        background: #f6f7fa;
       }
 
       button,
@@ -44,6 +44,89 @@
       .scrollbar-thin {
         scrollbar-width: thin;
         scrollbar-color: #cbd5e1 transparent;
+      }
+
+      @keyframes fadeSlideUp {
+        from {
+          opacity: 0;
+          transform: translateY(14px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+
+      @keyframes countPop {
+        0% { transform: scale(1); }
+        45% { transform: scale(1.16); }
+        100% { transform: scale(1); }
+      }
+
+      @keyframes rowFlash {
+        0%, 100% { background-color: transparent; }
+        18% { background-color: var(--row-flash); }
+      }
+
+      @keyframes toastSlideIn {
+        0% { opacity: 0; transform: translate(20px, 12px) scale(.96); }
+        70% { opacity: 1; transform: translate(-3px, 0) scale(1.01); }
+        100% { opacity: 1; transform: translate(0, 0) scale(1); }
+      }
+
+      @keyframes toastSlideOut {
+        to { opacity: 0; transform: translate(18px, 8px) scale(.97); }
+      }
+
+      @keyframes livePulse {
+        0%, 100% { box-shadow: 0 0 0 0 rgba(245, 158, 11, .38); }
+        50% { box-shadow: 0 0 0 4px rgba(245, 158, 11, 0); }
+      }
+
+      .animate-fade-slide-up {
+        animation: fadeSlideUp .65s cubic-bezier(.2,.75,.25,1) both;
+      }
+
+      .animate-count-pop {
+        animation: countPop .42s cubic-bezier(.2,.8,.2,1);
+      }
+
+      .animate-row-flash {
+        animation: rowFlash 1.2s ease-out;
+      }
+
+      .animate-toast-in {
+        animation: toastSlideIn .48s cubic-bezier(.2,.9,.25,1) both;
+      }
+
+      .animate-toast-out {
+        animation: toastSlideOut .3s ease-in both;
+      }
+
+      .animate-live-pulse {
+        animation: livePulse 1.8s ease-in-out infinite;
+      }
+
+      .glass-surface {
+        border: 1px solid rgba(255, 255, 255, .72);
+        background: rgba(255, 255, 255, .76);
+        box-shadow: 0 8px 30px rgb(15 23 42 / .045);
+        -webkit-backdrop-filter: blur(20px);
+        backdrop-filter: blur(20px);
+      }
+
+      .ambient-orb {
+        position: absolute;
+        border-radius: 9999px;
+        filter: blur(75px);
+        opacity: .48;
+      }
+
+      .ambient-mesh {
+        background:
+          radial-gradient(ellipse at 12% 9%, rgba(251, 191, 36, .12), transparent 34%),
+          radial-gradient(ellipse at 90% 14%, rgba(56, 189, 248, .11), transparent 32%),
+          radial-gradient(ellipse at 78% 88%, rgba(249, 115, 22, .08), transparent 36%);
       }
 
       @media (prefers-reduced-motion: reduce) {
@@ -89,24 +172,35 @@
 
       function Header({ onReset }) {
         return (
-          <header className="border-b border-slate-200 bg-white">
-            <div className="mx-auto flex max-w-7xl items-center justify-between gap-4 px-4 py-4 sm:px-6 lg:px-8">
+          <header className="sticky top-0 z-30 border-b border-white/70 bg-white/70 shadow-[0_1px_0_rgba(255,255,255,0.8)] backdrop-blur-xl">
+            <div className="mx-auto flex max-w-7xl items-center justify-between gap-2 px-3 py-3 sm:gap-4 sm:px-6 sm:py-4 lg:px-8">
               <div className="flex items-center gap-3">
-                <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-orange-500 text-sm font-black tracking-tight text-white shadow-sm">
+                <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-gradient-to-br from-orange-400 to-orange-600 text-sm font-black tracking-tight text-white shadow-lg shadow-orange-500/20">
                   M
                 </div>
                 <div>
                   <p className="text-sm font-extrabold tracking-[0.12em] text-slate-900">MEGAMP</p>
-                  <p className="text-xs text-slate-500">Warranty operations</p>
+                  <p className="hidden text-xs text-slate-500 sm:block">Warranty operations</p>
                 </div>
               </div>
-              <button
-                type="button"
-                onClick={onReset}
-                className="rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm font-semibold text-slate-700 transition hover:border-orange-400 hover:text-orange-700"
-              >
-                Reset Demo Data
-              </button>
+              <nav aria-label="Quick links" className="flex items-center gap-1 sm:gap-2">
+                <a href="./proposal.pdf" aria-label="Backend Proposal" title="Backend Proposal" className="inline-flex h-9 items-center gap-2 rounded-lg px-2 text-xs font-semibold text-slate-600 transition hover:bg-white/70 hover:text-orange-700 sm:px-2.5 sm:text-sm">
+                  <svg aria-hidden="true" viewBox="0 0 20 20" fill="none" className="h-4 w-4"><path d="M5 2.75h6l4 4v10.5H5V2.75Z" stroke="currentColor" strokeWidth="1.4" strokeLinejoin="round" /><path d="M11 2.75v4h4m-7 4h4m-4 3h4" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round" /></svg>
+                  <span className="hidden md:inline">Backend Proposal</span>
+                </a>
+                <a href="./notes.txt" aria-label="Notes" title="Notes" className="inline-flex h-9 items-center gap-2 rounded-lg px-2 text-xs font-semibold text-slate-600 transition hover:bg-white/70 hover:text-orange-700 sm:px-2.5 sm:text-sm">
+                  <svg aria-hidden="true" viewBox="0 0 20 20" fill="none" className="h-4 w-4"><path d="M4.5 3.25h11v13.5h-11V3.25Z" stroke="currentColor" strokeWidth="1.4" strokeLinejoin="round" /><path d="M7.5 7h5m-5 3h5m-5 3h3" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round" /></svg>
+                  <span className="hidden md:inline">Notes</span>
+                </a>
+                <button
+                  type="button"
+                  onClick={onReset}
+                  className="rounded-lg border border-white/80 bg-white/70 px-2.5 py-2 text-xs font-semibold text-slate-700 shadow-sm transition hover:border-orange-200 hover:bg-white hover:text-orange-700 active:scale-95 sm:px-3 sm:text-sm"
+                >
+                  <span className="sm:hidden">Reset</span>
+                  <span className="hidden sm:inline">Reset Demo Data</span>
+                </button>
+              </nav>
             </div>
           </header>
         );
@@ -114,16 +208,25 @@
 
       function SummaryCards({ claims, activeStatus, onSelectStatus }) {
         const cards = [
-          { label: "Total Claims", status: "All", accent: "text-slate-900" },
-          { label: "New", status: "New", accent: "text-sky-700" },
-          { label: "Inspection", status: "Inspection", accent: "text-amber-700" },
-          { label: "Approved", status: "Approved", accent: "text-emerald-700" },
-          { label: "Rejected", status: "Rejected", accent: "text-rose-700" },
+          { label: "Total Claims", status: "All", accent: "text-slate-900", icon: "layers", iconStyle: "bg-slate-100 text-slate-600", bar: "from-slate-300 via-slate-400 to-slate-200", tint: "bg-white/90" },
+          { label: "New", status: "New", accent: "text-sky-700", icon: "inbox", iconStyle: "bg-sky-50 text-sky-600", bar: "from-sky-400 via-cyan-400 to-sky-200", tint: "bg-sky-50/80" },
+          { label: "Inspection", status: "Inspection", accent: "text-amber-700", icon: "wrench", iconStyle: "bg-amber-50 text-amber-600", bar: "from-amber-400 via-orange-400 to-amber-200", tint: "bg-amber-50/80" },
+          { label: "Approved", status: "Approved", accent: "text-emerald-700", icon: "check", iconStyle: "bg-emerald-50 text-emerald-600", bar: "from-emerald-400 via-teal-400 to-emerald-200", tint: "bg-emerald-50/80" },
+          { label: "Rejected", status: "Rejected", accent: "text-rose-700", icon: "x", iconStyle: "bg-rose-50 text-rose-600", bar: "from-rose-400 via-pink-400 to-rose-200", tint: "bg-rose-50/80" },
         ];
+
+        function CardIcon({ type }) {
+          const common = { viewBox: "0 0 24 24", fill: "none", stroke: "currentColor", strokeWidth: 1.7, strokeLinecap: "round", strokeLinejoin: "round", className: "h-5 w-5" };
+          if (type === "layers") return <svg {...common}><path d="m12 3 9 5-9 5-9-5 9-5Z" /><path d="m3 12 9 5 9-5M3 16l9 5 9-5" /></svg>;
+          if (type === "inbox") return <svg {...common}><path d="M4 4h16l1 11h-6l-3 3-3-3H3L4 4Z" /><path d="M8 9h8" /></svg>;
+          if (type === "wrench") return <svg {...common}><path d="M14.5 6.5a5 5 0 0 0-6.4 6.4L3.5 17.5a2.1 2.1 0 0 0 3 3l4.6-4.6a5 5 0 0 0 6.4-6.4L14 13l-3-3 3.5-3.5Z" /></svg>;
+          if (type === "check") return <svg {...common}><circle cx="12" cy="12" r="9" /><path d="m8 12 2.5 2.5L16 9" /></svg>;
+          return <svg {...common}><circle cx="12" cy="12" r="9" /><path d="m9 9 6 6m0-6-6 6" /></svg>;
+        }
 
         return (
           <section aria-label="Claim summary" className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-5">
-            {cards.map((card) => {
+            {cards.map((card, index) => {
               const count = card.status === "All"
                 ? claims.length
                 : claims.filter((claim) => claim.status === card.status).length;
@@ -135,12 +238,24 @@
                   key={card.status}
                   aria-pressed={active}
                   onClick={() => onSelectStatus(card.status)}
-                  className={`rounded-xl border bg-white p-4 text-left shadow-sm transition hover:-translate-y-0.5 hover:shadow-md ${
-                    active ? "border-orange-400 ring-2 ring-orange-200" : "border-slate-200"
-                  }`}
+                  style={{ animationDelay: `${index * 75}ms` }}
+                  className={`group relative isolate overflow-hidden rounded-2xl border p-4 text-left shadow-[0_8px_30px_rgb(0,0,0,0.04)] backdrop-blur-xl transition-all duration-300 ease-out hover:-translate-y-1 hover:shadow-lg ${
+                    active
+                      ? `${card.tint} border-orange-300 ring-2 ring-orange-200/80 shadow-orange-200/30`
+                      : "border-white/70 bg-white/70 hover:border-white"
+                  } animate-fade-slide-up`}
                 >
-                  <span className="block text-xs font-semibold uppercase tracking-wide text-slate-500">{card.label}</span>
-                  <span className={`mt-2 block text-2xl font-bold tabular-nums ${card.accent}`}>{count}</span>
+                  <span className={`absolute inset-x-0 top-0 h-1 bg-gradient-to-r ${card.bar}`} />
+                  <span className="flex items-start justify-between gap-2">
+                    <span className="pt-1 text-[11px] font-bold uppercase tracking-[.13em] text-slate-500">{card.label}</span>
+                    <span className={`flex h-9 w-9 items-center justify-center rounded-xl ${card.iconStyle} transition-transform duration-300 group-hover:scale-105`}>
+                      <CardIcon type={card.icon} />
+                    </span>
+                  </span>
+                  <span key={count} className={`mt-1 block text-3xl font-bold tracking-tight tabular-nums ${card.accent} animate-count-pop`}>{count}</span>
+                  <span className="mt-1 block text-[11px] font-medium text-slate-400">
+                    {card.status === "All" ? "Across all stages" : `${card.status} claims`}
+                  </span>
                 </button>
               );
             })}
@@ -148,7 +263,7 @@
         );
       }
 
-      function FilterBar({ query, onQueryChange, activeStatus, onStatusChange, onReset }) {
+      function FilterBar({ claims, query, onQueryChange, activeStatus, onStatusChange, onReset }) {
         const statuses = ["All", "New", "Inspection", "Approved", "Rejected"];
         const filtersAreActive = query.trim().length > 0 || activeStatus !== "All";
 
@@ -166,8 +281,18 @@
                   value={query}
                   onChange={(event) => onQueryChange(event.target.value)}
                   placeholder="Search claim or serial number"
-                  className="w-full rounded-lg border border-slate-300 bg-white py-2.5 pl-9 pr-3 text-sm text-slate-800 placeholder:text-slate-400"
+                  className="w-full rounded-xl border border-slate-200/90 bg-white/75 py-2.5 pl-9 pr-10 text-sm text-slate-800 shadow-inner shadow-slate-900/[.02] placeholder:text-slate-400 transition focus:border-orange-300"
                 />
+                {query && (
+                  <button
+                    type="button"
+                    aria-label="Clear search"
+                    onClick={() => onQueryChange("")}
+                    className="absolute right-2 top-1/2 flex h-7 w-7 -translate-y-1/2 items-center justify-center rounded-full text-lg leading-none text-slate-400 transition hover:bg-slate-100 hover:text-slate-700"
+                  >
+                    ×
+                  </button>
+                )}
               </label>
               {filtersAreActive && (
                 <button
@@ -186,13 +311,18 @@
                   key={status}
                   aria-pressed={activeStatus === status}
                   onClick={() => onStatusChange(status)}
-                  className={`whitespace-nowrap rounded-full px-3.5 py-1.5 text-xs font-semibold transition ${
+                  className={`inline-flex items-center gap-2 whitespace-nowrap rounded-full px-3 py-1.5 text-xs font-semibold transition-all duration-200 ${
                     activeStatus === status
-                      ? "bg-slate-900 text-white"
-                      : "bg-slate-100 text-slate-600 hover:bg-slate-200"
+                      ? "bg-slate-900 text-white shadow-md shadow-slate-900/15"
+                      : "border border-slate-200/80 bg-white/55 text-slate-600 hover:border-slate-300 hover:bg-white/90"
                   }`}
                 >
                   {status}
+                  <span className={`rounded-full px-1.5 py-0.5 text-[10px] tabular-nums ${
+                    activeStatus === status ? "bg-white/15 text-white" : "bg-slate-100 text-slate-500"
+                  }`}>
+                    {status === "All" ? claims.length : claims.filter((claim) => claim.status === status).length}
+                  </span>
                 </button>
               ))}
             </div>
@@ -203,7 +333,10 @@
       function StatusBadge({ status }) {
         return (
           <span className={`inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 text-xs font-semibold ring-1 ring-inset ${STATUS_STYLES[status]}`}>
-            <span aria-hidden="true" className="h-1.5 w-1.5 rounded-full bg-current" />
+            <span
+              aria-hidden="true"
+              className={`h-1.5 w-1.5 rounded-full bg-current ${status === "Inspection" ? "animate-live-pulse" : ""}`}
+            />
             {status}
           </span>
         );
@@ -215,8 +348,9 @@
             <button
               type="button"
               onClick={() => onTransition(claim, "Inspection")}
-              className="whitespace-nowrap rounded-md bg-orange-500 px-2.5 py-1.5 text-xs font-semibold text-white transition hover:bg-orange-600"
+              className="inline-flex items-center gap-1.5 whitespace-nowrap rounded-lg bg-gradient-to-r from-orange-500 to-amber-500 px-2.5 py-1.5 text-xs font-semibold text-white shadow-sm shadow-orange-500/20 transition-all duration-200 hover:-translate-y-0.5 hover:shadow-md hover:shadow-orange-500/25 active:scale-95"
             >
+              <svg aria-hidden="true" viewBox="0 0 16 16" fill="none" className="h-3.5 w-3.5"><path d="M3 8h9m-3.5-3.5L12 8l-3.5 3.5" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" /></svg>
               Move to Inspection
             </button>
           );
@@ -228,15 +362,17 @@
               <button
                 type="button"
                 onClick={() => onTransition(claim, "Approved")}
-                className="rounded-md bg-emerald-600 px-2.5 py-1.5 text-xs font-semibold text-white transition hover:bg-emerald-700"
+                className="inline-flex items-center gap-1 rounded-lg bg-gradient-to-r from-emerald-600 to-teal-500 px-2.5 py-1.5 text-xs font-semibold text-white shadow-sm shadow-emerald-500/20 transition-all duration-200 hover:-translate-y-0.5 hover:shadow-md active:scale-95"
               >
+                <svg aria-hidden="true" viewBox="0 0 16 16" fill="none" className="h-3.5 w-3.5"><path d="m3.5 8 3 3 6-6" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" /></svg>
                 Approve
               </button>
               <button
                 type="button"
                 onClick={() => onTransition(claim, "Rejected")}
-                className="rounded-md border border-rose-200 bg-white px-2.5 py-1.5 text-xs font-semibold text-rose-700 transition hover:bg-rose-50"
+                className="inline-flex items-center gap-1 rounded-lg border border-rose-200/90 bg-white/80 px-2.5 py-1.5 text-xs font-semibold text-rose-700 transition-all duration-200 hover:-translate-y-0.5 hover:border-rose-300 hover:bg-rose-50 hover:shadow-sm active:scale-95"
               >
+                <svg aria-hidden="true" viewBox="0 0 16 16" fill="none" className="h-3.5 w-3.5"><path d="m5 5 6 6m0-6-6 6" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" /></svg>
                 Reject
               </button>
             </div>
@@ -250,7 +386,7 @@
         );
       }
 
-      function ClaimsTable({ claims, onTransition }) {
+      function ClaimsTable({ claims, onTransition, lastUpdatedClaimNo, rowFlashSequence }) {
         if (claims.length === 0) {
           return (
             <div className="px-6 py-16 text-center">
@@ -276,7 +412,17 @@
               </thead>
               <tbody className="divide-y divide-slate-100">
                 {claims.map((claim) => (
-                  <tr key={claim.claimNo} className="transition hover:bg-slate-50/80">
+                  <tr
+                    key={`${claim.claimNo}-${lastUpdatedClaimNo === claim.claimNo ? rowFlashSequence : 0}`}
+                    style={{
+                      "--row-flash": claim.status === "Approved"
+                        ? "rgba(16, 185, 129, .13)"
+                        : claim.status === "Rejected"
+                          ? "rgba(244, 63, 94, .12)"
+                          : "rgba(245, 158, 11, .13)",
+                    }}
+                    className={`transition-colors hover:bg-white/60 ${lastUpdatedClaimNo === claim.claimNo ? "animate-row-flash" : ""}`}
+                  >
                     <td className="whitespace-nowrap px-5 py-4 font-mono text-sm font-bold text-slate-900">{claim.claimNo}</td>
                     <td className="whitespace-nowrap px-5 py-4 font-mono text-xs text-slate-600">{claim.serial}</td>
                     <td className="whitespace-nowrap px-5 py-4 text-sm text-slate-700">{claim.model}</td>
@@ -292,16 +438,16 @@
         );
       }
 
-      function Toast({ message }) {
+      function Toast({ message, exiting }) {
         if (!message) return null;
 
         return (
           <div
             role="status"
             aria-live="polite"
-            className="fixed bottom-5 right-5 z-50 flex max-w-sm items-center gap-2 rounded-xl bg-slate-900 px-4 py-3 text-sm font-medium text-white shadow-xl"
+            className={`glass-surface fixed bottom-5 right-5 z-50 flex max-w-sm items-center gap-3 rounded-2xl px-4 py-3 text-sm font-semibold text-slate-800 shadow-[0_18px_50px_rgb(15,23,42,0.16)] ${exiting ? "animate-toast-out" : "animate-toast-in"}`}
           >
-            <span aria-hidden="true" className="flex h-5 w-5 items-center justify-center rounded-full bg-emerald-500 text-xs">✓</span>
+            <span aria-hidden="true" className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-emerald-100 text-sm text-emerald-700 ring-1 ring-emerald-200/70">✓</span>
             {message}
           </div>
         );
@@ -312,12 +458,25 @@
         const [query, setQuery] = useState("");
         const [activeStatus, setActiveStatus] = useState("All");
         const [toast, setToast] = useState("");
+        const [toastExiting, setToastExiting] = useState(false);
+        const [lastUpdatedClaimNo, setLastUpdatedClaimNo] = useState("");
+        const [rowFlashSequence, setRowFlashSequence] = useState(0);
 
         useEffect(() => {
           if (!toast) return undefined;
-          const timeoutId = window.setTimeout(() => setToast(""), 2800);
-          return () => window.clearTimeout(timeoutId);
+          const exitTimeoutId = window.setTimeout(() => setToastExiting(true), 2350);
+          const dismissTimeoutId = window.setTimeout(() => setToast(""), 2650);
+          return () => {
+            window.clearTimeout(exitTimeoutId);
+            window.clearTimeout(dismissTimeoutId);
+          };
         }, [toast]);
+
+        useEffect(() => {
+          if (!lastUpdatedClaimNo) return undefined;
+          const timeoutId = window.setTimeout(() => setLastUpdatedClaimNo(""), 1250);
+          return () => window.clearTimeout(timeoutId);
+        }, [lastUpdatedClaimNo]);
 
         const visibleClaims = useMemo(() => {
           const normalizedQuery = query.trim().toLowerCase();
@@ -346,6 +505,9 @@
               item.claimNo === claim.claimNo ? { ...item, status: nextStatus } : item
             )
           );
+          setLastUpdatedClaimNo(claim.claimNo);
+          setRowFlashSequence((sequence) => sequence + 1);
+          setToastExiting(false);
           setToast(`Claim ${claim.claimNo} moved to ${nextStatus}`);
         }
 
@@ -354,6 +516,8 @@
           setQuery("");
           setActiveStatus("All");
           setToast("");
+          setToastExiting(false);
+          setLastUpdatedClaimNo("");
         }
 
         function resetFilters() {
@@ -366,7 +530,13 @@
         }
 
         return (
-          <div className="min-h-screen bg-slate-50 text-slate-900">
+          <div className="relative isolate min-h-screen text-slate-900">
+            <div aria-hidden="true" className="ambient-mesh pointer-events-none fixed inset-0 z-0 overflow-hidden">
+              <span className="ambient-orb -left-24 -top-32 h-80 w-80 bg-amber-300/50" />
+              <span className="ambient-orb -right-20 top-24 h-96 w-96 bg-sky-300/40" />
+              <span className="ambient-orb bottom-[-8rem] left-1/3 h-80 w-80 bg-orange-200/50" />
+            </div>
+            <div className="relative z-10">
             <Header onReset={resetDemoData} />
             <main className="mx-auto max-w-7xl px-4 py-7 sm:px-6 sm:py-9 lg:px-8">
               <div className="mb-6 flex flex-col gap-1">
@@ -375,7 +545,11 @@
                 <p className="text-sm text-slate-500">Review claim progress and move each case through its service workflow.</p>
               </div>
               <SummaryCards claims={claims} activeStatus={activeStatus} onSelectStatus={selectStatus} />
-              <section className="mt-6 overflow-hidden rounded-xl border border-slate-200 bg-white shadow-sm" aria-label="Warranty claims">
+              <section
+                style={{ animationDelay: "430ms" }}
+                className="glass-surface mt-6 animate-fade-slide-up overflow-hidden rounded-2xl"
+                aria-label="Warranty claims"
+              >
                 <div className="flex items-center justify-between gap-4 px-4 pt-5 sm:px-5">
                   <div>
                     <h2 className="text-base font-bold text-slate-900">Claims register</h2>
@@ -386,20 +560,27 @@
                   </span>
                 </div>
                 <FilterBar
+                  claims={claims}
                   query={query}
                   onQueryChange={setQuery}
                   activeStatus={activeStatus}
                   onStatusChange={setActiveStatus}
                   onReset={resetFilters}
                 />
-                <ClaimsTable claims={visibleClaims} onTransition={transitionClaim} />
+                <ClaimsTable
+                  claims={visibleClaims}
+                  onTransition={transitionClaim}
+                  lastUpdatedClaimNo={lastUpdatedClaimNo}
+                  rowFlashSequence={rowFlashSequence}
+                />
                 <div className="border-t border-slate-100 px-5 py-3 text-xs text-slate-500">
                   Showing {visibleClaims.length} of {claims.length} claims
                 </div>
               </section>
               <p className="mt-5 text-center text-xs text-slate-400">Megamp Warranty Operations · Interactive demo data</p>
             </main>
-            <Toast message={toast} />
+            </div>
+            <Toast message={toast} exiting={toastExiting} />
           </div>
         );
       }
