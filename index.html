@@ -1,0 +1,410 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Megamp battery warranty claims dashboard demo"
+    />
+    <title>Megamp | Warranty Claims</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script crossorigin src="https://unpkg.com/react@18/umd/react.production.min.js"></script>
+    <script crossorigin src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js"></script>
+    <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+    <script>
+      Babel.registerPreset("megamp-react", {
+        plugins: [[Babel.availablePlugins["transform-react-jsx"], { runtime: "classic" }]],
+      });
+    </script>
+    <style>
+      :root {
+        color-scheme: light;
+        font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+        background: #f4f6f8;
+      }
+
+      body {
+        min-width: 320px;
+        margin: 0;
+        background: #f4f6f8;
+      }
+
+      button,
+      input {
+        font: inherit;
+      }
+
+      button:focus-visible,
+      input:focus-visible {
+        outline: 3px solid rgba(249, 115, 22, 0.4);
+        outline-offset: 2px;
+      }
+
+      .scrollbar-thin {
+        scrollbar-width: thin;
+        scrollbar-color: #cbd5e1 transparent;
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        *,
+        *::before,
+        *::after {
+          scroll-behavior: auto !important;
+          animation-duration: 0.01ms !important;
+          transition-duration: 0.01ms !important;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="text/babel" data-presets="megamp-react">
+      const { useEffect, useMemo, useState } = React;
+
+      const INITIAL_CLAIMS = [
+        { claimNo: "WC-1001", serial: "MB12-240518-0042", model: "MB-12V-100Ah", city: "Mysuru", date: "2026-11-28", status: "Inspection" },
+        { claimNo: "WC-1002", serial: "MB12-240602-0118", model: "MB-12V-150Ah", city: "Bengaluru", date: "2026-11-27", status: "New" },
+        { claimNo: "WC-1003", serial: "MB24-240411-0037", model: "MB-24V-200Ah", city: "Mangaluru", date: "2026-11-26", status: "Approved" },
+        { claimNo: "WC-1004", serial: "MB48-240719-0084", model: "MB-48V-100Ah", city: "Hubballi", date: "2026-11-25", status: "Inspection" },
+        { claimNo: "WC-1005", serial: "MB12-240305-0206", model: "MB-12V-65Ah", city: "Chennai", date: "2026-11-24", status: "Rejected" },
+        { claimNo: "WC-1006", serial: "MB12-240810-0051", model: "MB-12V-100Ah", city: "Coimbatore", date: "2026-11-23", status: "New" },
+        { claimNo: "WC-1007", serial: "MB24-240922-0142", model: "MB-24V-200Ah", city: "Hyderabad", date: "2026-11-22", status: "Inspection" },
+        { claimNo: "WC-1008", serial: "MB12-240117-0095", model: "MB-12V-150Ah", city: "Pune", date: "2026-11-21", status: "Approved" },
+        { claimNo: "WC-1009", serial: "MB48-240513-0028", model: "MB-48V-100Ah", city: "Mysuru", date: "2026-11-20", status: "New" },
+        { claimNo: "WC-1010", serial: "MB12-240628-0173", model: "MB-12V-65Ah", city: "Bengaluru", date: "2026-11-19", status: "Inspection" },
+        { claimNo: "WC-1011", serial: "MB24-240214-0064", model: "MB-24V-200Ah", city: "Mangaluru", date: "2026-11-18", status: "Approved" },
+        { claimNo: "WC-1012", serial: "MB12-240901-0109", model: "MB-12V-100Ah", city: "Hubballi", date: "2026-11-17", status: "New" },
+        { claimNo: "WC-1013", serial: "MB12-240329-0047", model: "MB-12V-150Ah", city: "Chennai", date: "2026-11-16", status: "Inspection" },
+        { claimNo: "WC-1014", serial: "MB48-240726-0155", model: "MB-48V-100Ah", city: "Coimbatore", date: "2026-11-15", status: "Rejected" },
+        { claimNo: "WC-1015", serial: "MB12-240807-0088", model: "MB-12V-65Ah", city: "Pune", date: "2026-11-14", status: "Approved" },
+      ];
+
+      const STATUS_STYLES = {
+        New: "bg-sky-50 text-sky-700 ring-sky-600/20",
+        Inspection: "bg-amber-50 text-amber-800 ring-amber-600/20",
+        Approved: "bg-emerald-50 text-emerald-700 ring-emerald-600/20",
+        Rejected: "bg-rose-50 text-rose-700 ring-rose-600/20",
+      };
+
+      function Header({ onReset }) {
+        return (
+          <header className="border-b border-slate-200 bg-white">
+            <div className="mx-auto flex max-w-7xl items-center justify-between gap-4 px-4 py-4 sm:px-6 lg:px-8">
+              <div className="flex items-center gap-3">
+                <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-orange-500 text-sm font-black tracking-tight text-white shadow-sm">
+                  M
+                </div>
+                <div>
+                  <p className="text-sm font-extrabold tracking-[0.12em] text-slate-900">MEGAMP</p>
+                  <p className="text-xs text-slate-500">Warranty operations</p>
+                </div>
+              </div>
+              <button
+                type="button"
+                onClick={onReset}
+                className="rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm font-semibold text-slate-700 transition hover:border-orange-400 hover:text-orange-700"
+              >
+                Reset Demo Data
+              </button>
+            </div>
+          </header>
+        );
+      }
+
+      function SummaryCards({ claims, activeStatus, onSelectStatus }) {
+        const cards = [
+          { label: "Total Claims", status: "All", accent: "text-slate-900" },
+          { label: "New", status: "New", accent: "text-sky-700" },
+          { label: "Inspection", status: "Inspection", accent: "text-amber-700" },
+          { label: "Approved", status: "Approved", accent: "text-emerald-700" },
+          { label: "Rejected", status: "Rejected", accent: "text-rose-700" },
+        ];
+
+        return (
+          <section aria-label="Claim summary" className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-5">
+            {cards.map((card) => {
+              const count = card.status === "All"
+                ? claims.length
+                : claims.filter((claim) => claim.status === card.status).length;
+              const active = activeStatus === card.status;
+
+              return (
+                <button
+                  type="button"
+                  key={card.status}
+                  aria-pressed={active}
+                  onClick={() => onSelectStatus(card.status)}
+                  className={`rounded-xl border bg-white p-4 text-left shadow-sm transition hover:-translate-y-0.5 hover:shadow-md ${
+                    active ? "border-orange-400 ring-2 ring-orange-200" : "border-slate-200"
+                  }`}
+                >
+                  <span className="block text-xs font-semibold uppercase tracking-wide text-slate-500">{card.label}</span>
+                  <span className={`mt-2 block text-2xl font-bold tabular-nums ${card.accent}`}>{count}</span>
+                </button>
+              );
+            })}
+          </section>
+        );
+      }
+
+      function FilterBar({ query, onQueryChange, activeStatus, onStatusChange, onReset }) {
+        const statuses = ["All", "New", "Inspection", "Approved", "Rejected"];
+        const filtersAreActive = query.trim().length > 0 || activeStatus !== "All";
+
+        return (
+          <section className="flex flex-col gap-4 border-b border-slate-100 px-4 py-4 sm:px-5">
+            <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+              <label className="relative block w-full sm:max-w-sm">
+                <span className="sr-only">Search claim number or serial number</span>
+                <svg aria-hidden="true" viewBox="0 0 20 20" fill="none" className="absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400">
+                  <circle cx="8.5" cy="8.5" r="5.5" stroke="currentColor" strokeWidth="1.6" />
+                  <path d="m13 13 4 4" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" />
+                </svg>
+                <input
+                  type="search"
+                  value={query}
+                  onChange={(event) => onQueryChange(event.target.value)}
+                  placeholder="Search claim or serial number"
+                  className="w-full rounded-lg border border-slate-300 bg-white py-2.5 pl-9 pr-3 text-sm text-slate-800 placeholder:text-slate-400"
+                />
+              </label>
+              {filtersAreActive && (
+                <button
+                  type="button"
+                  onClick={onReset}
+                  className="self-start text-sm font-semibold text-orange-700 hover:text-orange-800 sm:self-auto"
+                >
+                  Reset Filters
+                </button>
+              )}
+            </div>
+            <div className="scrollbar-thin flex gap-2 overflow-x-auto pb-1" role="group" aria-label="Filter by claim status">
+              {statuses.map((status) => (
+                <button
+                  type="button"
+                  key={status}
+                  aria-pressed={activeStatus === status}
+                  onClick={() => onStatusChange(status)}
+                  className={`whitespace-nowrap rounded-full px-3.5 py-1.5 text-xs font-semibold transition ${
+                    activeStatus === status
+                      ? "bg-slate-900 text-white"
+                      : "bg-slate-100 text-slate-600 hover:bg-slate-200"
+                  }`}
+                >
+                  {status}
+                </button>
+              ))}
+            </div>
+          </section>
+        );
+      }
+
+      function StatusBadge({ status }) {
+        return (
+          <span className={`inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 text-xs font-semibold ring-1 ring-inset ${STATUS_STYLES[status]}`}>
+            <span aria-hidden="true" className="h-1.5 w-1.5 rounded-full bg-current" />
+            {status}
+          </span>
+        );
+      }
+
+      function ClaimActions({ claim, onTransition }) {
+        if (claim.status === "New") {
+          return (
+            <button
+              type="button"
+              onClick={() => onTransition(claim, "Inspection")}
+              className="whitespace-nowrap rounded-md bg-orange-500 px-2.5 py-1.5 text-xs font-semibold text-white transition hover:bg-orange-600"
+            >
+              Move to Inspection
+            </button>
+          );
+        }
+
+        if (claim.status === "Inspection") {
+          return (
+            <div className="flex flex-wrap gap-1.5">
+              <button
+                type="button"
+                onClick={() => onTransition(claim, "Approved")}
+                className="rounded-md bg-emerald-600 px-2.5 py-1.5 text-xs font-semibold text-white transition hover:bg-emerald-700"
+              >
+                Approve
+              </button>
+              <button
+                type="button"
+                onClick={() => onTransition(claim, "Rejected")}
+                className="rounded-md border border-rose-200 bg-white px-2.5 py-1.5 text-xs font-semibold text-rose-700 transition hover:bg-rose-50"
+              >
+                Reject
+              </button>
+            </div>
+          );
+        }
+
+        return (
+          <span className="inline-flex items-center rounded-md bg-slate-100 px-2.5 py-1.5 text-xs font-medium text-slate-500">
+            Finalized
+          </span>
+        );
+      }
+
+      function ClaimsTable({ claims, onTransition }) {
+        if (claims.length === 0) {
+          return (
+            <div className="px-6 py-16 text-center">
+              <p className="font-semibold text-slate-800">No claims match these filters</p>
+              <p className="mt-1 text-sm text-slate-500">Try another search term or choose a different status.</p>
+            </div>
+          );
+        }
+
+        return (
+          <div className="scrollbar-thin overflow-x-auto">
+            <table className="w-full min-w-[920px] border-collapse text-left">
+              <thead className="bg-slate-50 text-[11px] uppercase tracking-wider text-slate-500">
+                <tr>
+                  <th scope="col" className="px-5 py-3 font-semibold">Claim No</th>
+                  <th scope="col" className="px-5 py-3 font-semibold">Serial Number</th>
+                  <th scope="col" className="px-5 py-3 font-semibold">Battery Model</th>
+                  <th scope="col" className="px-5 py-3 font-semibold">City</th>
+                  <th scope="col" className="px-5 py-3 font-semibold">Date</th>
+                  <th scope="col" className="px-5 py-3 font-semibold">Status</th>
+                  <th scope="col" className="px-5 py-3 font-semibold">Action</th>
+                </tr>
+              </thead>
+              <tbody className="divide-y divide-slate-100">
+                {claims.map((claim) => (
+                  <tr key={claim.claimNo} className="transition hover:bg-slate-50/80">
+                    <td className="whitespace-nowrap px-5 py-4 font-mono text-sm font-bold text-slate-900">{claim.claimNo}</td>
+                    <td className="whitespace-nowrap px-5 py-4 font-mono text-xs text-slate-600">{claim.serial}</td>
+                    <td className="whitespace-nowrap px-5 py-4 text-sm text-slate-700">{claim.model}</td>
+                    <td className="whitespace-nowrap px-5 py-4 text-sm text-slate-700">{claim.city}</td>
+                    <td className="whitespace-nowrap px-5 py-4 text-sm tabular-nums text-slate-600">{claim.date}</td>
+                    <td className="whitespace-nowrap px-5 py-4"><StatusBadge status={claim.status} /></td>
+                    <td className="whitespace-nowrap px-5 py-4"><ClaimActions claim={claim} onTransition={onTransition} /></td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        );
+      }
+
+      function Toast({ message }) {
+        if (!message) return null;
+
+        return (
+          <div
+            role="status"
+            aria-live="polite"
+            className="fixed bottom-5 right-5 z-50 flex max-w-sm items-center gap-2 rounded-xl bg-slate-900 px-4 py-3 text-sm font-medium text-white shadow-xl"
+          >
+            <span aria-hidden="true" className="flex h-5 w-5 items-center justify-center rounded-full bg-emerald-500 text-xs">✓</span>
+            {message}
+          </div>
+        );
+      }
+
+      function App() {
+        const [claims, setClaims] = useState(() => INITIAL_CLAIMS.map((claim) => ({ ...claim })));
+        const [query, setQuery] = useState("");
+        const [activeStatus, setActiveStatus] = useState("All");
+        const [toast, setToast] = useState("");
+
+        useEffect(() => {
+          if (!toast) return undefined;
+          const timeoutId = window.setTimeout(() => setToast(""), 2800);
+          return () => window.clearTimeout(timeoutId);
+        }, [toast]);
+
+        const visibleClaims = useMemo(() => {
+          const normalizedQuery = query.trim().toLowerCase();
+          return claims.filter((claim) => {
+            const matchesStatus = activeStatus === "All" || claim.status === activeStatus;
+            const matchesQuery = !normalizedQuery
+              || claim.claimNo.toLowerCase().includes(normalizedQuery)
+              || claim.serial.toLowerCase().includes(normalizedQuery);
+            return matchesStatus && matchesQuery;
+          });
+        }, [claims, query, activeStatus]);
+
+        function transitionClaim(claim, nextStatus) {
+          // Only allow forward workflow edges; terminal statuses stay closed.
+          const allowedTransitions = {
+            New: ["Inspection"],
+            Inspection: ["Approved", "Rejected"],
+            Approved: [],
+            Rejected: [],
+          };
+
+          if (!allowedTransitions[claim.status].includes(nextStatus)) return;
+
+          setClaims((currentClaims) =>
+            currentClaims.map((item) =>
+              item.claimNo === claim.claimNo ? { ...item, status: nextStatus } : item
+            )
+          );
+          setToast(`Claim ${claim.claimNo} moved to ${nextStatus}`);
+        }
+
+        function resetDemoData() {
+          setClaims(INITIAL_CLAIMS.map((claim) => ({ ...claim })));
+          setQuery("");
+          setActiveStatus("All");
+          setToast("");
+        }
+
+        function resetFilters() {
+          setQuery("");
+          setActiveStatus("All");
+        }
+
+        function selectStatus(status) {
+          setActiveStatus((current) => current === status && status !== "All" ? "All" : status);
+        }
+
+        return (
+          <div className="min-h-screen bg-slate-50 text-slate-900">
+            <Header onReset={resetDemoData} />
+            <main className="mx-auto max-w-7xl px-4 py-7 sm:px-6 sm:py-9 lg:px-8">
+              <div className="mb-6 flex flex-col gap-1">
+                <p className="text-xs font-bold uppercase tracking-[0.18em] text-orange-600">Service &amp; warranty</p>
+                <h1 className="text-2xl font-bold tracking-tight text-slate-950 sm:text-3xl">Battery warranty claims</h1>
+                <p className="text-sm text-slate-500">Review claim progress and move each case through its service workflow.</p>
+              </div>
+              <SummaryCards claims={claims} activeStatus={activeStatus} onSelectStatus={selectStatus} />
+              <section className="mt-6 overflow-hidden rounded-xl border border-slate-200 bg-white shadow-sm" aria-label="Warranty claims">
+                <div className="flex items-center justify-between gap-4 px-4 pt-5 sm:px-5">
+                  <div>
+                    <h2 className="text-base font-bold text-slate-900">Claims register</h2>
+                    <p className="mt-0.5 text-xs text-slate-500">Status changes are reflected immediately.</p>
+                  </div>
+                  <span className="rounded-full bg-slate-100 px-2.5 py-1 text-xs font-semibold tabular-nums text-slate-600">
+                    {visibleClaims.length} {visibleClaims.length === 1 ? "claim" : "claims"}
+                  </span>
+                </div>
+                <FilterBar
+                  query={query}
+                  onQueryChange={setQuery}
+                  activeStatus={activeStatus}
+                  onStatusChange={setActiveStatus}
+                  onReset={resetFilters}
+                />
+                <ClaimsTable claims={visibleClaims} onTransition={transitionClaim} />
+                <div className="border-t border-slate-100 px-5 py-3 text-xs text-slate-500">
+                  Showing {visibleClaims.length} of {claims.length} claims
+                </div>
+              </section>
+              <p className="mt-5 text-center text-xs text-slate-400">Megamp Warranty Operations · Interactive demo data</p>
+            </main>
+            <Toast message={toast} />
+          </div>
+        );
+      }
+
+      ReactDOM.createRoot(document.getElementById("root")).render(<App />);
+    </script>
+  </body>
+</html>

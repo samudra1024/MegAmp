@@ -1,0 +1,38 @@
+MEGAMP INTERNSHIP TECHNICAL TASK
+Battery Warranty Claims Dashboard
+
+WHAT I WOULD ADD WITH MORE TIME
+
+1. Full Spring Boot + PostgreSQL integration
+   Connect the dashboard to Spring Boot 3 REST endpoints, including
+   GET /api/claims and PATCH /api/claims/{claimNo}/status, secured with
+   Spring Security and JWT authentication.
+
+2. New claim entry and warranty auto-check
+   Add a staff-facing claim creation modal and verify the battery's warranty
+   period from its manufacture date before accepting a claim.
+
+3. Inspection details and evidence upload
+   Require technician diagnostic notes and a rejection reason where applicable.
+   Support battery and voltmeter photo uploads, stored in AWS S3, before a final
+   approval or rejection.
+
+4. Audit trail drawer
+   Let staff open a claim's timestamped history, including each status change,
+   the responsible user, and any remarks.
+
+5. Pagination, sorting, and CSV export
+   Add server-side pagination for large claim volumes, sortable columns, and
+   one-click CSV export for monthly warranty reporting.
+
+6. Automated customer notifications
+   Send SMS or email updates when a claim moves to Inspection, Approved, or
+   Rejected.
+
+AI TOOLS USED
+
+Copilot SDK in VS Code (LLM coding assistant) was used to scaffold the
+standalone React component structure, prepare realistic sample battery-claim
+records, and draft the one-page backend architecture proposal. The workflow,
+status transitions, sample-data field names, database schema, access roles,
+and deliverables were reviewed and manually verified.
